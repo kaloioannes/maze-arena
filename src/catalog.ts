@@ -2,9 +2,9 @@ import type { Algorithm } from './types.ts';
 const search = ['取出下一候选节点', '检查是否到达出口', '枚举可通行邻居', '更新代价与父节点', '把候选加入前沿'];
 const walk = ['观察当前位置的通道', '根据规则选择下一步', '记录走过的通道', '移动并累计路程', '检查出口或循环'];
 export const algorithms: Algorithm[] = [
-  { id:'astar', name:'A* 搜索', en:'A-STAR', tag:'有方向的探索者', color:'#baf46a', group:'search', structure:'最小优先队列', optimal:'是 · 曼哈顿启发式', complete:'是', description:'用已经付出的代价 g 与到终点的估计 h 排序。f = g + h；四向移动、正权地形下保证最小代价。', code:search },
-  { id:'bfs', name:'广度优先', en:'BREADTH FIRST', tag:'一层层，不放过', color:'#62cfff', group:'search', structure:'FIFO 队列', optimal:'等权时最少步数', complete:'是', description:'像涟漪一样逐层扩散。第一次找到的路线步数最少，但加权地图上未必代价最低。', code:search },
-  { id:'dfs', name:'深度优先', en:'DEPTH FIRST', tag:'先走到底再说', color:'#be9aff', group:'search', structure:'LIFO 栈', optimal:'否', complete:'是', description:'沿一条分支深入，再返回其他分支。以图搜索方式记录访问，不会在环路中无限打转。', code:search },
+  { id:'astar', name:'A* 搜索', en:'A-STAR', tag:'优先尝试总估价最低的格子', color:'#ffb545', group:'search', structure:'最小优先队列', optimal:'是 · 曼哈顿启发式', complete:'是', description:'用已经付出的代价 g 与到终点的估计 h 排序。f = g + h；四向移动、正权地形下保证最小代价。', code:search },
+  { id:'bfs', name:'广度优先', en:'BREADTH FIRST', tag:'从起点一层一层向外找', color:'#62cfff', group:'search', structure:'FIFO 队列', optimal:'等权时最少步数', complete:'是', description:'像涟漪一样逐层扩散。第一次找到的路线步数最少，但加权地图上未必代价最低。', code:search },
+  { id:'dfs', name:'深度优先', en:'DEPTH FIRST', tag:'沿一条路走到头，再回退', color:'#be9aff', group:'search', structure:'LIFO 栈', optimal:'否', complete:'是', description:'沿一条分支深入，再返回其他分支。以图搜索方式记录访问，不会在环路中无限打转。', code:search },
   { id:'dijkstra', name:'Dijkstra', en:'UNIFORM COST', tag:'每一步都精打细算', color:'#ffc76b', group:'search', structure:'最小优先队列', optimal:'是 · 最小代价', complete:'是', description:'始终展开累计代价最低的候选。无需知道终点方向，适用于本实验室的全部正权地图。', code:search },
   { id:'greedy', name:'贪心最佳优先', en:'GREEDY', tag:'出口就在前面', color:'#ff8da9', group:'search', structure:'启发式优先队列', optimal:'否', complete:'是', description:'只看离终点的估计距离 h，忽略已经付出的代价。方向感很强，也容易被墙绕远。', code:search },
   { id:'wastar', name:'加权 A*', en:'WEIGHTED A*', tag:'激进一点，再激进一点', color:'#f9ec7b', group:'search', structure:'最小优先队列', optimal:'否 · 权重 2.5', complete:'是', description:'f = g + 2.5h。更重视终点方向，用路径质量换取可能更少的搜索。', code:search },
